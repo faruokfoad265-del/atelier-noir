@@ -70,15 +70,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rail__head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--pad) 16px}
 .rail__head h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,7.4vw,3rem);margin:0;line-height:1;letter-spacing:-.01em}
 .rail__head span{font-size:.52rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3)}
-.rail__track{display:flex;gap:12px;padding:0 var(--pad);transition:transform 1.05s var(--ease);will-change:transform}
-.rail__item{position:relative;flex:0 0 auto;height:56svh;width:auto;aspect-ratio:3/4;overflow:hidden;background:#ddd7cb}
-.rail__item img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.rail__stage{position:relative;height:56svh;margin:0;perspective:1100px;perspective-origin:50% 45%}
+.rail__item{position:absolute;left:50%;top:0;width:70vw;max-width:420px;height:100%;margin-left:-35vw;
+  transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.22,1,.36,1),opacity .8s ease;will-change:transform,opacity;
+  box-shadow:0 40px 70px -30px rgba(16,16,16,.45)}
+.rail__item img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);background:#ddd7cb}
 .rail__item figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:.54rem;letter-spacing:.22em;
   text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.75)}
 .rail__item b{position:absolute;right:12px;top:10px;color:#fff;font-family:var(--serif);font-weight:400;
   font-size:.95rem;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .rail__item::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;
   background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))}
+.rail__glow{position:absolute;left:50%;bottom:-14px;width:52%;height:26px;margin-left:-26%;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(16,16,16,.32),rgba(16,16,16,0) 70%);filter:blur(2px)}
 .rail__dots{display:flex;gap:7px;justify-content:center;margin-top:16px}
 .rail__dots i{width:5px;height:5px;border-radius:99px;background:rgba(16,16,16,.22);transition:.4s}
 .rail__dots i.on{background:var(--ink);width:16px}
@@ -191,13 +195,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <section class="rail" id="rail">
   <div class="rail__head"><h2>The rail</h2><span>Auto &#8594;</span></div>
-  <div class="rail__track" id="railTrack">
+  <div class="rail__stage" id="railStage">
     <figure class="rail__item"><img src="4-f2.jpg" alt="Grey hoodie on a hanger"><figcaption>Heavy hoodie, ash</figcaption><b>01</b></figure>
     <figure class="rail__item"><img src="5-f3.jpg" alt="Leather high top sneaker"><figcaption>High top, bone</figcaption><b>02</b></figure>
     <figure class="rail__item"><img src="6-f4.jpg" alt="Camel wool coat"><figcaption>Wool coat, camel</figcaption><b>03</b></figure>
     <figure class="rail__item"><img src="8-f6.jpg" alt="Wool fabric and brass button"><figcaption>Cloth, charcoal</figcaption><b>04</b></figure>
     <figure class="rail__item"><img src="7-f5.jpg" alt="Model in a black wool coat"><figcaption>The long coat</figcaption><b>05</b></figure>
   </div>
+  <div class="rail__glow" aria-hidden="true"></div>
   <div class="rail__dots" id="railDots"></div>
 </section>
 
@@ -264,7 +269,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var navEl=document.getElementById('nav'), hero=document.querySelector('.hero');
   var heroBar=document.getElementById('heroBar'), heroTitle=document.querySelector('.hero__title');
-  var railTrack=document.getElementById('railTrack'), railDots=document.getElementById('railDots');
+  var railDots=document.getElementById('railDots');
   var railItems=[].slice.call(document.querySelectorAll('.rail__item'));
   var cartEl=document.getElementById('cartCount'), toastEl=document.getElementById('toast');
   var cart=0, ri=0, ticking=false, lastY=0;
@@ -276,14 +281,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   railItems.forEach(function(_,i){var d=document.createElement('i'); if(!i)d.className='on'; railDots.appendChild(d);});
   var dots=[].slice.call(railDots.children);
 
-  function railStep(){
-    var step=railItems[0]?railItems[0].offsetWidth+12:0;
-    var max=Math.max(0, railTrack.scrollWidth-innerWidth);
-    ri++; if(ri*step>max+4){ri=0;}
-    railTrack.style.transform='translate3d('+(-Math.min(ri*step,max))+'px,0,0)';
-    dots.forEach(function(d,i){d.className=(i===ri%dots.length)?'on':'';});
+  var stage=document.getElementById('railStage');
+  function layout(){
+    var n=railItems.length, spread=58;
+    for(var i=0;i<n;i++){
+      var d=i-ri;
+      if(d>n/2) d-=n;
+      if(d<-n/2) d+=n;
+      var ad=Math.abs(d);
+      var x=d*spread, rot=d*-42, z=-ad*190, sc=Math.max(.62,1-ad*.11), op=Math.max(0,1-ad*.26);
+      railItems[i].style.transform='translateX('+x+'%) translateZ('+z+'px) rotateY('+rot+'deg) scale('+sc+')';
+      railItems[i].style.opacity=op;
+      railItems[i].style.zIndex=String(100-Math.round(ad*10));
+      railItems[i].style.pointerEvents=ad===0?'auto':'none';
+    }
+    dots.forEach(function(dd,i){dd.className=(i===ri)?'on':'';});
   }
-  if(!reduce) setInterval(railStep,3400);
+  var hold=0;
+  function bump(){ hold=Date.now()+8000; }
+  stage.addEventListener('pointerdown',bump,{passive:true});
+  stage.addEventListener('touchstart',bump,{passive:true});
+  function railStep(){
+    if(Date.now()<hold) return;
+    ri=(ri+1)%railItems.length; layout();
+  }
+  if(!reduce){ layout(); setInterval(railStep,4000); }
 
   /* toast */
   var tt;
@@ -326,7 +348,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   }
   function onScroll(){ if(!ticking){ticking=true;requestAnimationFrame(frame);} }
   addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',function(){ri=0;railTrack.style.transform='translate3d(0,0,0)';onScroll();});
+  addEventListener('resize',function(){layout();onScroll();});
   reveals(); frame();
   addEventListener('load',function(){reveals();frame();});
 })();
