@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-build="v2">
 <head>
+<meta name="build" content="atelier-noir-v2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ATELIER NOIR — Made for the cold</title>
@@ -36,13 +37,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   padding:7px 11px;border-radius:99px}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#0d0d0d}
-.hero__media{position:absolute;inset:0;background:url(3-f1.jpg) 50% 42%/cover no-repeat}
+.hero{position:relative;height:80svh;min-height:520px;overflow:hidden;background:#0d0d0d}
+.hero__media{position:absolute;inset:0;background:url(3-f1.jpg?v=2) 50% 42%/cover no-repeat}
 .hero__vid{position:absolute;top:-2px;left:-2px;width:calc(100% + 4px);height:calc(100% + 4px);
   object-fit:cover;object-position:50% 42%;transform:translateZ(0)}
 .hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.62) 0%,rgba(8,8,8,.34) 26%,rgba(8,8,8,.02) 46%,rgba(8,8,8,.12) 64%,rgba(8,8,8,.88) 100%)}
 .hero__title{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 14px);margin:0;
-  font-family:var(--serif);font-weight:300;color:#fff;font-size:clamp(2.2rem,11.4vw,7.6rem);line-height:.92;
+  font-family:var(--serif);font-weight:300;color:#fff;font-size:clamp(1.95rem,8.4vw,7.2rem);line-height:.94;
   letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .hero__title .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .hero__title .ln>span{display:block;transform:translateY(104%);transition:transform 1.15s var(--out)}
@@ -177,7 +178,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="hero" id="top">
   <div class="hero__media">
     <video class="hero__vid" autoplay muted loop playsinline preload="auto" aria-label="Winter campaign, slow camera move">
-      <source src="2-hero-loop.mp4" type="video/mp4">
+      <source src="2-hero-loop.mp4?v=2" type="video/mp4">
     </video>
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
@@ -189,22 +190,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="hero__bar" aria-hidden="true"><i id="heroBar"></i></div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__in"><span>Made for the cold</span><i>&bull;</i><span>Designed to be seen</span><i>&bull;</i><span>Small runs</span><i>&bull;</i><span>Cairo</span><i>&bull;</i><span>Winter 26</span><i>&bull;</i><span>Made for the cold</span><i>&bull;</i><span>Designed to be seen</span><i>&bull;</i><span>Small runs</span><i>&bull;</i><span>Cairo</span><i>&bull;</i><span>Winter 26</span><i>&bull;</i></div>
-</div>
-
 <section class="rail" id="rail">
   <div class="rail__head"><h2>The rail</h2><span>Auto &#8594;</span></div>
   <div class="rail__stage" id="railStage">
-    <figure class="rail__item"><img src="4-f2.jpg" alt="Grey hoodie on a hanger"><figcaption>Heavy hoodie, ash</figcaption><b>01</b></figure>
-    <figure class="rail__item"><img src="5-f3.jpg" alt="Leather high top sneaker"><figcaption>High top, bone</figcaption><b>02</b></figure>
-    <figure class="rail__item"><img src="6-f4.jpg" alt="Camel wool coat"><figcaption>Wool coat, camel</figcaption><b>03</b></figure>
-    <figure class="rail__item"><img src="8-f6.jpg" alt="Wool fabric and brass button"><figcaption>Cloth, charcoal</figcaption><b>04</b></figure>
-    <figure class="rail__item"><img src="7-f5.jpg" alt="Model in a black wool coat"><figcaption>The long coat</figcaption><b>05</b></figure>
+    <figure class="rail__item"><img src="4-f2.jpg?v=2" alt="Grey hoodie on a hanger"><figcaption>Heavy hoodie, ash</figcaption><b>01</b></figure>
+    <figure class="rail__item"><img src="5-f3.jpg?v=2" alt="Leather high top sneaker"><figcaption>High top, bone</figcaption><b>02</b></figure>
+    <figure class="rail__item"><img src="6-f4.jpg?v=2" alt="Camel wool coat"><figcaption>Wool coat, camel</figcaption><b>03</b></figure>
+    <figure class="rail__item"><img src="8-f6.jpg?v=2" alt="Wool fabric and brass button"><figcaption>Cloth, charcoal</figcaption><b>04</b></figure>
+    <figure class="rail__item"><img src="7-f5.jpg?v=2" alt="Model in a black wool coat"><figcaption>The long coat</figcaption><b>05</b></figure>
   </div>
   <div class="rail__glow" aria-hidden="true"></div>
   <div class="rail__dots" id="railDots"></div>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__in"><span>Made for the cold</span><i>&bull;</i><span>Designed to be seen</span><i>&bull;</i><span>Small runs</span><i>&bull;</i><span>Cairo</span><i>&bull;</i><span>Winter 26</span><i>&bull;</i><span>Made for the cold</span><i>&bull;</i><span>Designed to be seen</span><i>&bull;</i><span>Small runs</span><i>&bull;</i><span>Cairo</span><i>&bull;</i><span>Winter 26</span><i>&bull;</i></div>
+</div>
+
 
 <section class="shop" id="shop">
   <div class="shop__head">
@@ -214,19 +216,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
   <div class="grid">
     <article class="card" data-rv>
-      <div class="card__media" data-mask><img src="4-f2.jpg" alt="Ash grey hoodie"><span class="card__idx">01</span></div>
+      <div class="card__media" data-mask><img src="4-f2.jpg?v=2" alt="Ash grey hoodie"><span class="card__idx">01</span></div>
       <div class="card__body"><h3>Ash Hoodie</h3><span class="card__price">$180</span></div>
       <p class="card__meta">Heavy loopback &middot; Oversized</p>
       <button class="add" data-add="Ash Hoodie"><span>Add to bag</span><span>+</span></button>
     </article>
     <article class="card" data-rv>
-      <div class="card__media" data-mask><img src="5-f3.jpg" alt="Bone leather high top"><span class="card__idx">02</span></div>
+      <div class="card__media" data-mask><img src="5-f3.jpg?v=2" alt="Bone leather high top"><span class="card__idx">02</span></div>
       <div class="card__body"><h3>Bone High Top</h3><span class="card__price">$240</span></div>
       <p class="card__meta">Full grain leather &middot; Made in Italy</p>
       <button class="add" data-add="Bone High Top"><span>Add to bag</span><span>+</span></button>
     </article>
     <article class="card" data-rv>
-      <div class="card__media" data-mask><img src="6-f4.jpg" alt="Camel wool coat"><span class="card__idx">03</span></div>
+      <div class="card__media" data-mask><img src="6-f4.jpg?v=2" alt="Camel wool coat"><span class="card__idx">03</span></div>
       <div class="card__body"><h3>Camel Coat</h3><span class="card__price">$620</span></div>
       <p class="card__meta">Double faced wool &middot; Unlined</p>
       <button class="add" data-add="Camel Coat"><span>Add to bag</span><span>+</span></button>
@@ -235,7 +237,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <section class="statement" id="atelier">
-  <div class="statement__media" data-mask><img src="7-f5.jpg" alt="Model in the long black coat"></div>
+  <div class="statement__media" data-mask><img src="7-f5.jpg?v=2" alt="Model in the long black coat"></div>
   <div class="statement__body">
     <blockquote data-rv>The cold<br>does not care<br><em>what you wear.</em></blockquote>
     <p data-rv>We cut four pieces a season and stop. Wool from a mill that has run since 1908, leather from a tannery that still finishes by hand. The shapes are plain on purpose: a coat you keep for ten winters does not need a season printed on it.</p>
