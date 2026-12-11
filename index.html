@@ -379,6 +379,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   note.setAttribute('aria-label','Message');
   note.style.cssText='width:100%;margin:10px 0 0;padding:10px 12px;border:1px solid rgba(0,0,0,.18);background:transparent;color:inherit;font:inherit;font-size:.8rem;resize:vertical';
   form.insertBefore(note, form.querySelector('button')||null);
+  form.style.flexWrap='wrap';
+  note.style.cssText='flex:1 0 100%;order:3;width:100%;box-sizing:border-box;margin:6px 0 0;padding:11px 12px;border:1px solid rgba(0,0,0,.18);background:transparent;color:inherit;font:inherit;font-size:.8rem;resize:vertical';
+  var _b=form.querySelector('button'); if(_b){ _b.style.order='2'; }
+  var _e=form.querySelector('input[type=email]'); if(_e){ _e.style.order='1'; _e.style.minWidth='0'; }
   function say(t){ if(window.toast) return window.toast(t);
     var el=document.getElementById('__fmsg');
     if(!el){ el=document.createElement('div'); el.id='__fmsg';
